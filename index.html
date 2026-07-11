@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Najuma A - AI Engineer, AI Mentor, Full Stack Developer. Interactive VS Code styled portfolio showcasing skills, experience, and projects.">
+    <title>Najuma A — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== TITLE BAR ==================== -->
+    <div class="titlebar" id="titlebar">
+        <div class="titlebar-left">
+            <div class="titlebar-icon">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="titlebar-menus">
+                <span class="menu-item" data-menu="file">File</span>
+                <span class="menu-item" data-menu="edit">Edit</span>
+                <span class="menu-item" data-menu="view">View</span>
+                <span class="menu-item" data-menu="go">Go</span>
+                <span class="menu-item" data-menu="terminal">Terminal</span>
+                <span class="menu-item" data-menu="help">Help</span>
+            </div>
+        </div>
+        <div class="titlebar-center">
+            <span>Najuma A — Portfolio</span>
+        </div>
+        <div class="titlebar-right">
+            <button class="titlebar-btn minimize"><i class="fas fa-minus"></i></button>
+            <button class="titlebar-btn maximize"><i class="far fa-square"></i></button>
+            <button class="titlebar-btn close"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN LAYOUT ==================== -->
+    <div class="main-layout">
+
+        <!-- ========== ACTIVITY BAR ========== -->
+        <div class="activity-bar" id="activityBar">
+            <div class="activity-icons-top">
+                <div class="activity-icon active" data-panel="explorer" title="Explorer">
+                    <i class="fas fa-copy"></i>
+                </div>
+                <div class="activity-icon" data-panel="search" title="Search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="activity-icon" data-panel="git" title="Source Control">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <div class="activity-icon" data-panel="extensions" title="Extensions (Skills)">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <div class="activity-icon" data-panel="contact" title="Contact">
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+            <div class="activity-icons-bottom">
+                <div class="activity-icon" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="activity-icon" title="Najuma A">
+                    <div class="avatar-icon">N</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SIDEBAR ========== -->
+        <div class="sidebar" id="sidebar">
+            <!-- Explorer Panel -->
+            <div class="sidebar-panel active" id="panel-explorer">
+                <div class="sidebar-header">EXPLORER</div>
+                <div class="sidebar-section">
+                    <div class="section-header" data-toggle="portfolio-files">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>NAJUMA-PORTFOLIO</span>
+                    </div>
+                    <div class="file-tree" id="portfolio-files">
+                        <div class="tree-item folder open" data-toggle="src-folder">
+                            <i class="fas fa-chevron-down"></i>
+                            <i class="fas fa-folder-open folder-icon"></i>
+                            <span>src</span>
+                        </div>
+                        <div class="tree-children" id="src-folder">
+                            <div class="tree-item file active" data-file="welcome" data-icon="info" data-color="#4fc1ff">
+                                <i class="fas fa-info-circle file-icon" style="color: #4fc1ff;"></i>
+                                <span>welcome.md</span>
+                            </div>
+                            <div class="tree-item file" data-file="about" data-icon="react" data-color="#61dafb">
+                                <i class="fab fa-react file-icon" style="color: #61dafb;"></i>
+                                <span>about.tsx</span>
+                            </div>
+                            <div class="tree-item file" data-file="experience" data-icon="json" data-color="#fbc02d">
+                                <i class="fas fa-brackets-curly file-icon" style="color: #fbc02d;"></i>
+                                <span>experience.json</span>
+                            </div>
+                            <div class="tree-item file" data-file="skills" data-icon="python" data-color="#3572A5">
+                                <i class="fab fa-python file-icon" style="color: #3572A5;"></i>
+                                <span>skills.py</span>
+                            </div>
+                            <div class="tree-item file" data-file="education" data-icon="md" data-color="#519aba">
+                                <i class="fab fa-markdown file-icon" style="color: #519aba;"></i>
+                                <span>education.md</span>
+                            </div>
+                        </div>
+                        <div class="tree-item folder" data-toggle="config-folder">
+                            <i class="fas fa-chevron-right"></i>
+                            <i class="fas fa-folder folder-icon"></i>
+                            <span>config</span>
+                        </div>
+                        <div class="tree-children collapsed" id="config-folder">
+                            <div class="tree-item file" data-file="contact" data-icon="yaml" data-color="#cb171e">
+                                <i class="fas fa-at file-icon" style="color: #cb171e;"></i>
+                                <span>contact.yaml</span>
+                            </div>
+                            <div class="tree-item file" data-file="certifications" data-icon="cert" data-color="#c792ea">
+                                <i class="fas fa-certificate file-icon" style="color: #c792ea;"></i>
+                                <span>certifications.json</span>
+                            </div>
+                        </div>
+                        <div class="tree-item file" data-file="readme" data-icon="md" data-color="#519aba">
+                            <i class="fab fa-markdown file-icon" style="color: #519aba;"></i>
+                            <span>README.md</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="section-header" data-toggle="outline-section">
+                        <i class="fas fa-chevron-right"></i>
+                        <span>OUTLINE</span>
+                    </div>
+                    <div class="tree-children collapsed" id="outline-section">
+                        <div class="tree-item">
+                            <i class="fas fa-cube" style="color: #4ec9b0;"></i>
+                            <span>NajumaPortfolio</span>
+                        </div>
+                        <div class="tree-item">
+                            <i class="fas fa-arrow-right" style="color: #dcdcaa;"></i>
+                            <span>renderAbout()</span>
+                        </div>
+                        <div class="tree-item">
+                            <i class="fas fa-arrow-right" style="color: #dcdcaa;"></i>
+                            <span>getExperience()</span>
+                        </div>
+                        <div class="tree-item">
+                            <i class="fas fa-arrow-right" style="color: #dcdcaa;"></i>
+                            <span>getSkills()</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Panel -->
+            <div class="sidebar-panel" id="panel-search">
+                <div class="sidebar-header">SEARCH</div>
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search portfolio..." autocomplete="off">
+                    </div>
+                    <div class="search-results" id="searchResults">
+                        <p class="search-hint">Type to search across all files...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Git Panel -->
+            <div class="sidebar-panel" id="panel-git">
+                <div class="sidebar-header">SOURCE CONTROL</div>
+                <div class="git-panel-content">
+                    <div class="git-graph">
+                        <div class="commit-line">
+                            <div class="commit-dot latest"></div>
+                            <div class="commit-info">
+                                <span class="commit-msg">feat: deployed portfolio v2.0</span>
+                                <span class="commit-date">today</span>
+                            </div>
+                        </div>
+                        <div class="commit-line">
+                            <div class="commit-dot"></div>
+                            <div class="commit-info">
+                                <span class="commit-msg">feat: added AI projects section</span>
+                                <span class="commit-date">2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="commit-line">
+                            <div class="commit-dot"></div>
+                            <div class="commit-info">
+                                <span class="commit-msg">refactor: updated experience</span>
+                                <span class="commit-date">1 week ago</span>
+                            </div>
+                        </div>
+                        <div class="commit-line">
+                            <div class="commit-dot"></div>
+                            <div class="commit-info">
+                                <span class="commit-msg">feat: added certifications</span>
+                                <span class="commit-date">2 weeks ago</span>
+                            </div>
+                        </div>
+                        <div class="commit-line">
+                            <div class="commit-dot"></div>
+                            <div class="commit-info">
+                                <span class="commit-msg">init: portfolio setup</span>
+                                <span class="commit-date">1 month ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extensions Panel (Skills) -->
+            <div class="sidebar-panel" id="panel-extensions">
+                <div class="sidebar-header">EXTENSIONS: SKILLS</div>
+                <div class="extensions-list">
+                    <div class="extension-item">
+                        <div class="ext-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="ext-info">
+                            <span class="ext-name">Cloud Computing</span>
+                            <span class="ext-desc">GCP, AWS, Azure</span>
+                            <div class="ext-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extension-item">
+                        <div class="ext-icon" style="background: linear-gradient(135deg, #0db7ed, #384d54);">
+                            <i class="fab fa-docker"></i>
+                        </div>
+                        <div class="ext-info">
+                            <span class="ext-name">Containerization</span>
+                            <span class="ext-desc">Docker, Kubernetes</span>
+                            <div class="ext-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extension-item">
+                        <div class="ext-icon" style="background: linear-gradient(135deg, #7b42bc, #5c4ee5);">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="ext-info">
+                            <span class="ext-name">Terraform</span>
+                            <span class="ext-desc">Infrastructure as Code</span>
+                            <div class="ext-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Advanced</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extension-item">
+                        <div class="ext-icon" style="background: linear-gradient(135deg, #ff6f00, #ff8f00);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="ext-info">
+                            <span class="ext-name">Artificial Intelligence</span>
+                            <span class="ext-desc">ML, Deep Learning, GenAI</span>
+                            <div class="ext-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extension-item">
+                        <div class="ext-icon" style="background: linear-gradient(135deg, #61dafb, #21a1f1);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="ext-info">
+                            <span class="ext-name">Full Stack Development</span>
+                            <span class="ext-desc">React, Node.js, Python</span>
+                            <div class="ext-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extension-item">
+                        <div class="ext-icon" style="background: linear-gradient(135deg, #e91e63, #9c27b0);">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="ext-info">
+                            <span class="ext-name">EdTech & Mentoring</span>
+                            <span class="ext-desc">AI Training, Workshops</span>
+                            <div class="ext-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Panel -->
+            <div class="sidebar-panel" id="panel-contact">
+                <div class="sidebar-header">CONTACT ME</div>
+                <div class="contact-panel-content">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label>// your_name</label>
+                            <input type="text" id="contactName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>// your_email</label>
+                            <input type="email" id="contactEmail" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>// message</label>
+                            <textarea id="contactMessage" placeholder="Hey Najuma, I'd love to connect..." rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="send-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div class="contact-links">
+                        <a href="tel:9995340447" class="contact-link-item">
+                            <i class="fas fa-phone"></i>
+                            <span>9995340447</span>
+                        </a>
+                        <a href="mailto:najumasuhana@gmail.com" class="contact-link-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>najumasuhana@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/najumaa-0498a6387" target="_blank" class="contact-link-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="https://github.com/Naju098" target="_blank" class="contact-link-item">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Resize Handle -->
+        <div class="sidebar-resize" id="sidebarResize"></div>
+
+        <!-- ========== EDITOR AREA ========== -->
+        <div class="editor-area" id="editorArea">
+            <!-- Tab Bar -->
+            <div class="tab-bar" id="tabBar">
+                <div class="tab active" data-file="welcome">
+                    <i class="fas fa-info-circle" style="color: #4fc1ff;"></i>
+                    <span>welcome.md</span>
+                    <button class="tab-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb" id="breadcrumb">
+                <span>src</span>
+                <i class="fas fa-chevron-right"></i>
+                <span>welcome.md</span>
+            </div>
+
+            <!-- Editor Content -->
+            <div class="editor-content" id="editorContent">
+                <!-- Minimap -->
+                <div class="minimap" id="minimap">
+                    <div class="minimap-content" id="minimapContent"></div>
+                    <div class="minimap-slider" id="minimapSlider"></div>
+                </div>
+
+                <!-- Code Area -->
+                <div class="code-area" id="codeArea">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+
+            <!-- ========== TERMINAL ========== -->
+            <div class="terminal-resize" id="terminalResize"></div>
+            <div class="terminal" id="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-tabs">
+                        <div class="terminal-tab active">
+                            <i class="fas fa-terminal"></i>
+                            <span>TERMINAL</span>
+                        </div>
+                        <div class="terminal-tab" id="problemsTab">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>PROBLEMS</span>
+                            <span class="badge">0</span>
+                        </div>
+                        <div class="terminal-tab" id="outputTab">
+                            <i class="fas fa-stream"></i>
+                            <span>OUTPUT</span>
+                        </div>
+                    </div>
+                    <div class="terminal-actions">
+                        <button class="term-btn" id="clearTerminal" title="Clear Terminal"><i class="fas fa-trash"></i></button>
+                        <button class="term-btn" id="toggleTerminal" title="Toggle Terminal"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-output" id="terminalOutput"></div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">najuma@portfolio:~$</span>
+                        <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false" autofocus>
+                        <span class="terminal-cursor"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STATUS BAR ==================== -->
+    <div class="statusbar" id="statusbar">
+        <div class="statusbar-left">
+            <div class="status-item branch">
+                <i class="fas fa-code-branch"></i>
+                <span>main</span>
+            </div>
+            <div class="status-item sync">
+                <i class="fas fa-sync-alt"></i>
+                <span id="syncStatus">0↓ 0↑</span>
+            </div>
+            <div class="status-item errors" id="statusErrors">
+                <i class="fas fa-times-circle"></i>
+                <span>0</span>
+            </div>
+            <div class="status-item warnings" id="statusWarnings">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>0</span>
+            </div>
+        </div>
+        <div class="statusbar-right">
+            <div class="status-item" id="cursorPosition">
+                <span>Ln 1, Col 1</span>
+            </div>
+            <div class="status-item" id="fileEncoding">
+                <span>UTF-8</span>
+            </div>
+            <div class="status-item" id="fileLanguage">
+                <span>Markdown</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="status-item layout">
+                <i class="fas fa-columns"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COMMAND PALETTE ==================== -->
+    <div class="command-palette-overlay" id="commandPaletteOverlay">
+        <div class="command-palette" id="commandPalette">
+            <div class="command-input-wrapper">
+                <input type="text" id="commandInput" placeholder="Type '>' for commands, or search files..." autocomplete="off">
+            </div>
+            <div class="command-list" id="commandList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WELCOME NOTIFICATION ==================== -->
+    <div class="notification" id="welcomeNotification">
+        <div class="notification-content">
+            <i class="fas fa-hand-sparkles"></i>
+            <span>Welcome! Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> to open command palette</span>
+        </div>
+        <button class="notification-close" id="closeNotification"><i class="fas fa-times"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
